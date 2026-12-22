@@ -9,7 +9,7 @@ async function sha256(value: string): Promise<string> {
 }
 
 export async function isAllowed(db: Db, ip: string): Promise<boolean> {
-  const { data, error } = await db.rpc("check_ai_rate_limit_ip", { p_ip_hash: await sha256(ip) });
+  const { data, error } = await db.rpc("check_limit", { p_ip_hash: await sha256(ip) });
   // fail-closed: при ошибке запрос не пропускается
   return !error && data !== false;
 }
